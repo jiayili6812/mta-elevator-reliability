@@ -16,7 +16,7 @@ This project is a start at turning that kind of knowledge into something more op
 
 ## What it does
 
-A Random Forest model scores 357 NYC subway elevators by their likelihood of failing in the coming month. "Failure" means an entrapment or two or more unscheduled outages. Every prediction is plotted on an interactive WebGL map — click any elevator to see its risk score, the reliability signals behind it, and nearby alternatives for backup route planning.
+A Random Forest model scores 358 NYC subway elevators by their likelihood of failing in the coming month. "Failure" means an entrapment or two or more unscheduled outages. Every prediction is plotted on an interactive WebGL map — click any elevator to see its risk score, the reliability signals behind it, and nearby alternatives for backup route planning.
 
 This is a planning and chronic-reliability layer, not a real-time trip tool. MTA's live feed tells you whether an elevator is broken right now; this model captures persistent degradation (the pattern of an elevator that keeps failing).
 
@@ -26,15 +26,15 @@ This is a planning and chronic-reliability layer, not a real-time trip tool. MTA
 
 ![MTA Elevator Risk — Technical Pipeline](docs/technical_pipeline.png)
 
-**Data:** Monthly elevator availability records from the MTA, sourced from [data.ny.gov](https://data.ny.gov/Transportation/MTA-NYCT-Subway-Elevator-and-Escalator-Availabilit/rc78-7x78/about_data) (`rc78-7x78`), through September 2026.
+**Data:** Monthly elevator availability records from the MTA, sourced from [data.ny.gov](https://data.ny.gov/Transportation/MTA-NYCT-Subway-Elevator-and-Escalator-Availabilit/rc78-7x78/about_data) (`rc78-7x78`), through October 2026.
 
 **Target:** For each elevator-month, the model predicts whether the next month will include an entrapment or two or more unscheduled outages.
 
 **Model:** Random Forest, trained on operational history features (current outages and availability, lags, and rolling histories). Equipment age is deliberately excluded — it isn't a reliable predictor in this dataset.
 
-**Performance:** Historical predictions using June 2025–August 2026 feature months (July 2025–September 2026 outcomes) have 72.2% recall, ROC-AUC 0.712, and PR-AUC 0.652 over 5,191 elevator-months. The October 2026 forecast uses September features and has unknown outcomes. This prospective evaluation does not change the locked model or its one-time frozen-test results.
+**Performance:** Historical predictions using June 2025–September 2026 feature months (July 2025–October 2026 outcomes) have 72.0% recall, ROC-AUC 0.712, and PR-AUC 0.652 over 5,548 elevator-months. The November 2026 forecast uses October features and has unknown outcomes. This prospective evaluation uses the latest official source revisions and does not change the locked model or its one-time frozen-test results.
 
-**Threshold vs. display:** The map highlights the highest-confidence predictions (≥0.65) for visual clarity, showing 73 high-risk and 112 medium-risk elevators (172 low risk). The model's actual decision threshold is 0.4433219097353501, which flags 185 elevators and is the basis for all reported performance.
+**Threshold vs. display:** The map highlights the highest-confidence predictions (≥0.65) for visual clarity, showing 72 high-risk and 130 medium-risk elevators (156 low risk). The model's actual decision threshold is 0.4433219097353501, which flags 202 elevators and is the basis for all reported performance.
 
 ---
 
@@ -42,10 +42,10 @@ This is a planning and chronic-reliability layer, not a real-time trip tool. MTA
 
 - **Data lag:** MTA records are published monthly; the model can only score what's been reported.
 - **Reporting reliance:** The training labels come from MTA's own maintenance records. Whatever goes unreported doesn't get learned.
-- **Historical-only recall:** The ~72% figure describes past predictions with known outcomes. The live October 2026 batch is ungraded until outcomes are published.
-- **Coverage:** September reports 419 elevators. The locked rules exclude 51 X-suffixed elevators and 11 with fewer than six consecutive months of history. All 62 unscored elevators are listed on the map, including those sharing stations with scored elevators.
-- **Missing availability:** Six scored elevators have zero reported service hours in September. Their availability is undefined and the locked model applies its saved median imputer. The map marks missing measurements; a score is not evidence that an elevator is operating.
-- **Cold start:** 33 of the 357 scored elevators weren't in the training cohort; 1 has exactly the minimum history window (6 months). Their scores carry more uncertainty.
+- **Historical-only recall:** The ~72% figure describes past predictions with known outcomes. The live November 2026 batch is ungraded until outcomes are published.
+- **Coverage:** October reports 420 elevators. The locked rules exclude 51 X-suffixed elevators and 11 with fewer than six consecutive months of history. All 62 unscored elevators are listed on the map, including those sharing stations with scored elevators.
+- **Missing availability:** Three scored elevators have zero reported service hours in October. Their availability is undefined and the locked model applies its saved median imputer. The map marks missing measurements; a score is not evidence that an elevator is operating.
+- **Cold start:** 34 of the 358 scored elevators weren't in the training cohort; 1 has exactly the minimum history window (6 months). Their scores carry more uncertainty.
 - **Crowdsourced rider reporting** would add a different and important vantage point — ground truth from the people the system fails, not just what gets logged.
 - **312 station complexes in the map's station lookup have no elevator records in the current source.** The model can only work with what exists.
 

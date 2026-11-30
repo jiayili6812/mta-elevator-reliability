@@ -1,0 +1,117 @@
+{
+  "locked_artifacts_unchanged": {
+    "outputs/models/final_random_forest.joblib": "b028b12f27979a49bfcc26b95dede2a7b732c50a025d489adcbf80fcc119b626",
+    "outputs/models/final_model_metadata.json": "4d950eb6c7d5cf080c7b1e9b3f5b805de091c2d0c39c09c5817beb6e7c02db0c",
+    "config/pipeline.yaml": "b7e76a8bf3daf814ef00cad4efd4adfe466d8ecbefac87649e58b794b09c97ed",
+    "config/final_model_selection.yaml": "cf6ca2b7451d3d6d426cf4776d6d1bc34ecde29df9af3c9541bc3263342edd89",
+    "config/frozen_test_period.yaml": "15c7f5c1762fdfb47fb53844fab5f9abc6b929aa39d614307291e1912114e82f",
+    "outputs/metrics/session5_frozen_test_metrics.json": "e05bf2b3346e61844df581e5a522292f832898c858f26f9a575c85078412901d",
+    "outputs/metrics/session5_frozen_test_evaluation.md": "e72a26bf0f9ce90c08a244c3f84763c45ee784420ee2ab1389d85871e822bc63",
+    "outputs/metrics/frozen_test_access.log": "f6ebab7936e42c456121a4525130e87c3a2bbae98ae6de5867eb6fff86fc0dc1",
+    "outputs/predictions/session5_frozen_test_predictions.csv": "d9d997ae19b1b9e605276a10b2abf3a53be86d75ec80b0ba0ce28c51e7e69c75",
+    "data/raw/df3_availability.csv": "ba428c133e42ec3f9d3bddaff01d434d8bad2631587e602f3509a22dfe47c1a2"
+  },
+  "canonical_rebuilt_from_staged_snapshot": true,
+  "feature_columns_match_locked_model": true,
+  "scored": 358,
+  "roster": 420,
+  "excluded_counts": {
+    "scored": 358,
+    "excluded_equipment_suffix": 51,
+    "insufficient_history": 11
+  },
+  "newly_scored": [
+    "EL519"
+  ],
+  "removed_scores": [],
+  "prior_frontend_replay_max_probability_delta": 3.3306690738754696e-16,
+  "official_revision_effect_on_prior_forecast_features": [
+    {
+      "equipment_code": "EL343",
+      "published_probability": 0.5792964075993381,
+      "revised_source_replay_probability": 0.6126346644326098
+    }
+  ],
+  "previous_scores_distribution": {
+    "count": 357.0,
+    "mean": 0.4845611701880614,
+    "std": 0.17571805729943601,
+    "min": 0.0848373007329162,
+    "25%": 0.3551965863414292,
+    "50%": 0.452228511209068,
+    "75%": 0.5947463057522158,
+    "max": 0.9308503696274552
+  },
+  "new_scores_distribution": {
+    "count": 358.0,
+    "mean": 0.49042350626618925,
+    "std": 0.1674027486873883,
+    "min": 0.0848373007329162,
+    "25%": 0.36217654238001995,
+    "50%": 0.4733308232599916,
+    "75%": 0.600231899984114,
+    "max": 0.8914324080490181
+  },
+  "previous_prospective_metrics": {
+    "pr_auc": 0.6520723667030432,
+    "roc_auc": 0.7120589404744446,
+    "brier_score": 0.21374941399920813,
+    "precision": 0.5583878746124699,
+    "recall": 0.7217275155832591,
+    "threshold": 0.4433219097353501,
+    "true_negatives": 1663,
+    "false_positives": 1282,
+    "false_negatives": 625,
+    "true_positives": 1621
+  },
+  "new_prospective_metrics": {
+    "pr_auc": 0.652121491178588,
+    "roc_auc": 0.7121398086842172,
+    "brier_score": 0.21382988510573234,
+    "precision": 0.5618523316062176,
+    "recall": 0.7196184155951887,
+    "threshold": 0.4433219097353501,
+    "true_negatives": 1784,
+    "false_positives": 1353,
+    "false_negatives": 676,
+    "true_positives": 1735
+  },
+  "additional_outcomes": {
+    "months": [
+      "2026-09-01"
+    ],
+    "rows": 357,
+    "metrics": {
+      "pr_auc": 0.6646173013267664,
+      "roc_auc": 0.7161458333333334,
+      "brier_score": 0.21499998458463213,
+      "precision": 0.6162162162162163,
+      "recall": 0.6909090909090909,
+      "threshold": 0.4433219097353501,
+      "true_negatives": 121,
+      "false_positives": 71,
+      "false_negatives": 51,
+      "true_positives": 114
+    }
+  },
+  "previous_public_october_forecast_evaluation": {
+    "rows": 357,
+    "metrics": {
+      "pr_auc": 0.6649895226363226,
+      "roc_auc": 0.7163983585858587,
+      "brier_score": 0.21488867672971065,
+      "precision": 0.6162162162162163,
+      "recall": 0.6909090909090909,
+      "threshold": 0.4433219097353501,
+      "true_negatives": 121,
+      "false_positives": 71,
+      "false_negatives": 51,
+      "true_positives": 114
+    }
+  },
+  "public_tier_counts": {
+    "low": 156,
+    "medium": 130,
+    "high": 72
+  }
+}

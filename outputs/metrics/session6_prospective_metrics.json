@@ -1,15 +1,16 @@
 {
   "status": "completed",
-  "created_at_utc": "2026-10-25T23:13:18.027877+00:00",
+  "created_at_utc": "2026-11-30T00:23:57.372897+00:00",
   "source": {
     "path": "/Users/jiali/mta-elevators/mta-elevator-risk-repo/data/external/MTA_NYCT_Subway_Elevator_and_Escalator_Availability__Beginning_2015.csv",
-    "sha256": "a0f37b3b18e8d3058e399af9781435bd87945ae2d6f5bfb66cb1d993aae5837d",
-    "rows": 83776,
+    "sha256": "78a549095c64f64072b5a9a0b5bca123885ee8717e49a7d908a2e707a483f695",
+    "rows": 84474,
     "columns": [
       "Month",
       "Borough",
       "Equipment Type",
       "Equipment Code",
+      "Managed By",
       "Total Outages",
       "Scheduled Outages",
       "Unscheduled Outages",
@@ -30,18 +31,18 @@
       "Station Complex MRN"
     ],
     "start_month": "2015-01-01",
-    "end_month": "2026-09-01",
+    "end_month": "2026-10-01",
     "equipment_rows_by_type": {
-      "Elevator": 45980,
-      "Escalator": 37796
+      "Elevator": 46400,
+      "Escalator": 38074
     },
-    "equipment_count": 701,
+    "equipment_count": 702,
     "duplicate_equipment_month_rows": 0
   },
   "canonical": {
     "path": "data/processed/session6_latest_canonical_availability.csv",
-    "sha256": "1e147c3a9ff223f24cd422fb15a821250f386a36867f78fe5695bf66d28742cc",
-    "rows": 25309,
+    "sha256": "255872672151661153a7d38ecf1ef8328891440a7970bb2321d2a697509635c2",
+    "rows": 25729,
     "columns": [
       "Month",
       "Borough",
@@ -67,8 +68,8 @@
       "Station Complex MRN"
     ],
     "start_month": "2021-01-01",
-    "end_month": "2026-09-01",
-    "equipment_count": 419,
+    "end_month": "2026-10-01",
+    "equipment_count": 420,
     "schema_matches_training_contract": true
   },
   "locked_model_path": "outputs/models/final_random_forest.joblib",
@@ -122,8 +123,8 @@
   "prospective_after_prediction_month": "2025-05-01",
   "prospective_data_available": true,
   "cohort": {
-    "rows": 5191,
-    "elevators": 356,
+    "rows": 5548,
+    "elevators": 357,
     "months": [
       "2025-06-01",
       "2025-07-01",
@@ -139,11 +140,12 @@
       "2026-05-01",
       "2026-06-01",
       "2026-07-01",
-      "2026-08-01"
+      "2026-08-01",
+      "2026-09-01"
     ],
-    "positives": 2246,
-    "negatives": 2945,
-    "prevalence": 0.4326719321903294,
+    "positives": 2411,
+    "negatives": 3137,
+    "prevalence": 0.43457101658255226,
     "rows_by_month": {
       "2025-06-01": 340,
       "2025-07-01": 340,
@@ -159,7 +161,8 @@
       "2026-05-01": 352,
       "2026-06-01": 354,
       "2026-07-01": 356,
-      "2026-08-01": 356
+      "2026-08-01": 356,
+      "2026-09-01": 357
     },
     "elevators_by_month": {
       "2025-06-01": 340,
@@ -176,62 +179,63 @@
       "2026-05-01": 352,
       "2026-06-01": 354,
       "2026-07-01": 356,
-      "2026-08-01": 356
+      "2026-08-01": 356,
+      "2026-09-01": 357
     }
   },
   "overall_metrics": {
-    "pr_auc": 0.6520723667030432,
-    "roc_auc": 0.7120589404744446,
-    "brier_score": 0.21374941399920813,
-    "precision": 0.5583878746124699,
-    "recall": 0.7217275155832591,
+    "pr_auc": 0.652121491178588,
+    "roc_auc": 0.7121398086842172,
+    "brier_score": 0.21382988510573234,
+    "precision": 0.5618523316062176,
+    "recall": 0.7196184155951887,
     "threshold": 0.4433219097353501,
-    "true_negatives": 1663,
-    "false_positives": 1282,
-    "false_negatives": 625,
-    "true_positives": 1621
+    "true_negatives": 1784,
+    "false_positives": 1353,
+    "false_negatives": 676,
+    "true_positives": 1735
   },
   "calibration": {
     "bins": [
       {
         "lower": 0.0,
         "upper": 0.2,
-        "rows": 326,
-        "mean_probability": 0.11011904305845262,
-        "observed_rate": 0.05828220858895705
+        "rows": 336,
+        "mean_probability": 0.1110478791758216,
+        "observed_rate": 0.05952380952380952
       },
       {
         "lower": 0.2,
         "upper": 0.4,
-        "rows": 1485,
-        "mean_probability": 0.331016712101492,
-        "observed_rate": 0.28888888888888886
+        "rows": 1607,
+        "mean_probability": 0.330784379316676,
+        "observed_rate": 0.2874922215308027
       },
       {
         "lower": 0.4,
         "upper": 0.6000000000000001,
-        "rows": 1988,
-        "mean_probability": 0.49398640295954427,
-        "observed_rate": 0.43158953722334004
+        "rows": 2123,
+        "mean_probability": 0.49356995894119887,
+        "observed_rate": 0.43664625529910506
       },
       {
         "lower": 0.6000000000000001,
         "upper": 0.8,
-        "rows": 1125,
-        "mean_probability": 0.6887502563921811,
-        "observed_rate": 0.6426666666666667
+        "rows": 1197,
+        "mean_probability": 0.6893947529785576,
+        "observed_rate": 0.6449456975772765
       },
       {
         "lower": 0.8,
         "upper": 1.0,
-        "rows": 267,
-        "mean_probability": 0.8508184509518522,
-        "observed_rate": 0.8127340823970037
+        "rows": 285,
+        "mean_probability": 0.8512305555726016,
+        "observed_rate": 0.8070175438596491
       }
     ],
-    "expected_calibration_error": 0.05114932757401146,
-    "mean_probability": 0.4838212597643409,
-    "observed_prevalence": 0.4326719321903294
+    "expected_calibration_error": 0.049303863635664115,
+    "mean_probability": 0.4838748802182164,
+    "observed_prevalence": 0.43457101658255226
   },
   "metrics_by_month": {
     "2025-06-01": {
@@ -262,14 +266,14 @@
             "lower": 0.2,
             "upper": 0.4,
             "rows": 105,
-            "mean_probability": 0.32416086564401075,
+            "mean_probability": 0.3241608656440108,
             "observed_rate": 0.22857142857142856
           },
           {
             "lower": 0.4,
             "upper": 0.6000000000000001,
             "rows": 117,
-            "mean_probability": 0.498138187746454,
+            "mean_probability": 0.4981381877464542,
             "observed_rate": 0.47863247863247865
           },
           {
@@ -287,7 +291,7 @@
             "observed_rate": 0.7142857142857143
           }
         ],
-        "expected_calibration_error": 0.07046795243799509,
+        "expected_calibration_error": 0.07046795243799514,
         "mean_probability": 0.4734091289085834,
         "observed_prevalence": 0.40294117647058825
       }
@@ -334,7 +338,7 @@
             "lower": 0.6000000000000001,
             "upper": 0.8,
             "rows": 69,
-            "mean_probability": 0.6928882330494117,
+            "mean_probability": 0.6928882330494118,
             "observed_rate": 0.6376811594202898
           },
           {
@@ -345,7 +349,7 @@
             "observed_rate": 0.625
           }
         ],
-        "expected_calibration_error": 0.09471021368771698,
+        "expected_calibration_error": 0.09471021368771701,
         "mean_probability": 0.46823962545242287,
         "observed_prevalence": 0.3735294117647059
       }
@@ -392,7 +396,7 @@
             "lower": 0.6000000000000001,
             "upper": 0.8,
             "rows": 58,
-            "mean_probability": 0.6742712855802879,
+            "mean_probability": 0.6742712855802878,
             "observed_rate": 0.6379310344827587
           },
           {
@@ -403,7 +407,7 @@
             "observed_rate": 0.7647058823529411
           }
         ],
-        "expected_calibration_error": 0.03359476044533664,
+        "expected_calibration_error": 0.033594760445336616,
         "mean_probability": 0.4547439177782431,
         "observed_prevalence": 0.4222873900293255
       }
@@ -415,7 +419,7 @@
       "prevalence": 0.4633431085043988,
       "pr_auc": 0.6505562666656113,
       "roc_auc": 0.7081344677318946,
-      "brier_score": 0.2155225414528126,
+      "brier_score": 0.21552254145281266,
       "precision": 0.6043956043956044,
       "recall": 0.6962025316455697,
       "threshold": 0.4433219097353501,
@@ -578,7 +582,7 @@
           }
         ],
         "expected_calibration_error": 0.05387318946155657,
-        "mean_probability": 0.4845026627299306,
+        "mean_probability": 0.48450266272993064,
         "observed_prevalence": 0.4662756598240469
       }
     },
@@ -705,7 +709,7 @@
       "prevalence": 0.4277456647398844,
       "pr_auc": 0.6667953581471351,
       "roc_auc": 0.7145440895440895,
-      "brier_score": 0.21436439355548906,
+      "brier_score": 0.21436439355548909,
       "precision": 0.5555555555555556,
       "recall": 0.777027027027027,
       "threshold": 0.4433219097353501,
@@ -733,14 +737,14 @@
             "lower": 0.4,
             "upper": 0.6000000000000001,
             "rows": 141,
-            "mean_probability": 0.49536085824927834,
+            "mean_probability": 0.49536085824927845,
             "observed_rate": 0.40425531914893614
           },
           {
             "lower": 0.6000000000000001,
             "upper": 0.8,
             "rows": 82,
-            "mean_probability": 0.6925927064387498,
+            "mean_probability": 0.6925927064387499,
             "observed_rate": 0.5975609756097561
           },
           {
@@ -751,7 +755,7 @@
             "observed_rate": 0.8636363636363636
           }
         ],
-        "expected_calibration_error": 0.07423999080604773,
+        "expected_calibration_error": 0.0742399908060478,
         "mean_probability": 0.5005074012816569,
         "observed_prevalence": 0.4277456647398844
       }
@@ -763,7 +767,7 @@
       "prevalence": 0.3930635838150289,
       "pr_auc": 0.612018968269317,
       "roc_auc": 0.6774159663865547,
-      "brier_score": 0.2257096875374456,
+      "brier_score": 0.22570968753744564,
       "precision": 0.46733668341708545,
       "recall": 0.6838235294117647,
       "threshold": 0.4433219097353501,
@@ -856,19 +860,19 @@
             "lower": 0.6000000000000001,
             "upper": 0.8,
             "rows": 72,
-            "mean_probability": 0.6842883469682337,
+            "mean_probability": 0.6842883469682338,
             "observed_rate": 0.6388888888888888
           },
           {
             "lower": 0.8,
             "upper": 1.0,
             "rows": 15,
-            "mean_probability": 0.861300339584987,
+            "mean_probability": 0.8613003395849869,
             "observed_rate": 0.9333333333333333
           }
         ],
-        "expected_calibration_error": 0.08213159711705197,
-        "mean_probability": 0.4868413965065623,
+        "expected_calibration_error": 0.082131597117052,
+        "mean_probability": 0.4868413965065624,
         "observed_prevalence": 0.4109195402298851
       }
     },
@@ -914,7 +918,7 @@
             "lower": 0.6000000000000001,
             "upper": 0.8,
             "rows": 74,
-            "mean_probability": 0.6873121775006967,
+            "mean_probability": 0.6873121775006966,
             "observed_rate": 0.6081081081081081
           },
           {
@@ -925,7 +929,7 @@
             "observed_rate": 0.6428571428571429
           }
         ],
-        "expected_calibration_error": 0.041046389823840866,
+        "expected_calibration_error": 0.041046389823840845,
         "mean_probability": 0.48422820800565897,
         "observed_prevalence": 0.4431818181818182
       }
@@ -979,11 +983,11 @@
             "lower": 0.8,
             "upper": 1.0,
             "rows": 16,
-            "mean_probability": 0.8429036406440936,
+            "mean_probability": 0.8429036406440937,
             "observed_rate": 0.8125
           }
         ],
-        "expected_calibration_error": 0.05180608670122028,
+        "expected_calibration_error": 0.051806086701220284,
         "mean_probability": 0.49110011780566754,
         "observed_prevalence": 0.4604519774011299
       }
@@ -1037,12 +1041,12 @@
             "lower": 0.8,
             "upper": 1.0,
             "rows": 19,
-            "mean_probability": 0.8523904495138206,
+            "mean_probability": 0.8523904495138208,
             "observed_rate": 0.7894736842105263
           }
         ],
-        "expected_calibration_error": 0.060862046180655174,
-        "mean_probability": 0.48782833831548666,
+        "expected_calibration_error": 0.06086204618065519,
+        "mean_probability": 0.48782833831548655,
         "observed_prevalence": 0.42696629213483145
       }
     },
@@ -1088,20 +1092,78 @@
             "lower": 0.6000000000000001,
             "upper": 0.8,
             "rows": 77,
-            "mean_probability": 0.688040397709796,
+            "mean_probability": 0.6880403977097959,
             "observed_rate": 0.6493506493506493
           },
           {
             "lower": 0.8,
             "upper": 1.0,
             "rows": 20,
-            "mean_probability": 0.848557889487917,
+            "mean_probability": 0.8485578894879172,
             "observed_rate": 0.9
           }
         ],
-        "expected_calibration_error": 0.12385723686775812,
+        "expected_calibration_error": 0.1238572368677581,
         "mean_probability": 0.4916727300686477,
         "observed_prevalence": 0.37359550561797755
+      }
+    },
+    "2026-09-01": {
+      "rows": 357,
+      "elevators": 357,
+      "positives": 165,
+      "prevalence": 0.46218487394957986,
+      "pr_auc": 0.6646173013267664,
+      "roc_auc": 0.7161458333333334,
+      "brier_score": 0.21499998458463213,
+      "precision": 0.6162162162162163,
+      "recall": 0.6909090909090909,
+      "threshold": 0.4433219097353501,
+      "true_negatives": 121,
+      "false_positives": 71,
+      "false_negatives": 51,
+      "true_positives": 114,
+      "calibration": {
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "rows": 10,
+            "mean_probability": 0.14132793660205087,
+            "observed_rate": 0.1
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "rows": 122,
+            "mean_probability": 0.32795639419002254,
+            "observed_rate": 0.27049180327868855
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6000000000000001,
+            "rows": 135,
+            "mean_probability": 0.48743743517475047,
+            "observed_rate": 0.5111111111111111
+          },
+          {
+            "lower": 0.6000000000000001,
+            "upper": 0.8,
+            "rows": 72,
+            "mean_probability": 0.6994650121406898,
+            "observed_rate": 0.6805555555555556
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "rows": 18,
+            "mean_probability": 0.8573434407803844,
+            "observed_rate": 0.7222222222222222
+          }
+        ],
+        "expected_calibration_error": 0.040374141503609295,
+        "mean_probability": 0.4846545546609836,
+        "observed_prevalence": 0.46218487394957986
       }
     }
   },
@@ -1115,7 +1177,7 @@
       "false_positives": 243,
       "false_negatives": 119
     },
-    "assessment": "Compared with the saved frozen-test estimate, prospective PR-AUC is higher (0.652072 versus 0.648004); ROC-AUC is lower (0.712059 versus 0.716806); Brier score is higher (0.213749 versus 0.209976); precision is higher (0.558388 versus 0.526316); recall is higher (0.721728 versus 0.694087). Cohort periods and sizes differ; these observations do not change the locked model."
+    "assessment": "Compared with the saved frozen-test estimate, prospective PR-AUC is higher (0.652121 versus 0.648004); ROC-AUC is lower (0.712140 versus 0.716806); Brier score is higher (0.213830 versus 0.209976); precision is higher (0.561852 versus 0.526316); recall is higher (0.719618 versus 0.694087). Cohort periods and sizes differ; these observations do not change the locked model."
   },
   "guardrails": {
     "frozen_test_not_rerun": true,

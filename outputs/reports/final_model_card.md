@@ -17,22 +17,22 @@ Development validation selected the target, feature set, model family,
 parameters, calibration policy, and threshold. Frozen-test evaluation was the
 one-time final holdout evaluation. Prospective external evaluation checked the
 unchanged locked model on later target-known months. Latest unlabeled
-prediction generation applies the locked model to 2026-09-01
-features for 2026-10-01 risk and is not an evaluation.
+prediction generation applies the locked model to 2026-10-01
+features for 2026-11-01 risk and is not an evaluation.
 
 | Stage | Period | Rows | PR-AUC | Precision | Recall | FP | FN |
 |---|---|---:|---:|---:|---:|---:|---:|
 | development_validation | rolling validation; operating metrics on 2024-11-01 through 2025-01-01 | 966 | 0.715758 | 0.626223 | 0.706402 | 191 | 133 |
 | frozen_test | 2025-02-01 through 2025-04-01 | 974 | 0.648004 | 0.526316 | 0.694087 | 243 | 119 |
-| prospective_external | 2025-06-01 through 2026-08-01 | 5191 | 0.652072 | 0.558388 | 0.721728 | 1282 | 625 |
+| prospective_external | 2025-06-01 through 2026-09-01 | 5548 | 0.652121 | 0.561852 | 0.719618 | 1353 | 676 |
 
 ## Latest Unlabeled Prediction Output
 
-- Prediction month: `2026-09-01`
-- Predicted target month: `2026-10-01`
-- Rows: `357`
+- Prediction month: `2026-10-01`
+- Predicted target month: `2026-11-01`
+- Rows: `358`
 - Evaluated: `false`
-- Reason not evaluated: October 2026 outcomes are unavailable in the latest source data ending September 2026.
+- Reason not evaluated: November 2026 outcomes are unavailable in the latest source data ending October 2026.
 
 ## Appropriate Uses
 
@@ -55,5 +55,6 @@ latest unlabeled scores to retune the frozen research model.
   and prospective evaluation at the locked threshold.
 - X-suffixed equipment is excluded from supervised eligibility.
 - True zero-history elevator performance is not measured.
-- `Time Since Major Improvement` remains excluded because its semantics are
-  unresolved.
+- `Time Since Major Improvement` remains excluded under the locked research
+  feature selection. Current official metadata describes the field in months;
+  this clarification does not change the model or its feature set.

@@ -310,8 +310,9 @@ latest unlabeled scores to retune the frozen research model.
   and prospective evaluation at the locked threshold.
 - X-suffixed equipment is excluded from supervised eligibility.
 - True zero-history elevator performance is not measured.
-- `Time Since Major Improvement` remains excluded because its semantics are
-  unresolved.
+- `Time Since Major Improvement` remains excluded under the locked research
+  feature selection. Current official metadata describes the field in months;
+  this clarification does not change the model or its feature set.
 """
     project_path(FINAL_MODEL_CARD).write_text(model_card, encoding="utf-8")
 

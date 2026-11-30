@@ -1,0 +1,58 @@
+[
+  {
+    "equipment_code": "EL343",
+    "month": "09/01/2026",
+    "column": "Total Outages",
+    "old": "2",
+    "new": "3"
+  },
+  {
+    "equipment_code": "EL343",
+    "month": "09/01/2026",
+    "column": "Unscheduled Outages",
+    "old": "1",
+    "new": "2"
+  },
+  {
+    "equipment_code": "EL343",
+    "month": "09/01/2026",
+    "column": "PM Peak Availability",
+    "old": 0.98875,
+    "new": 0.9875
+  },
+  {
+    "equipment_code": "EL343",
+    "month": "09/01/2026",
+    "column": "PM Peak Hours Available",
+    "old": 118.65,
+    "new": 118.5
+  },
+  {
+    "equipment_code": "EL343",
+    "month": "09/01/2026",
+    "column": "24-Hour Availability",
+    "old": 0.995509259259259,
+    "new": 0.995300925925926
+  },
+  {
+    "equipment_code": "ES104",
+    "month": "09/01/2026",
+    "column": "24-Hour Availability",
+    "old": 0.917592592592593,
+    "new": 0.917638888888889
+  },
+  {
+    "equipment_code": "EL343",
+    "month": "09/01/2026",
+    "column": "24-Hour Hours Available",
+    "old": 716.7666666666667,
+    "new": 716.6166666666667
+  },
+  {
+    "equipment_code": "ES104",
+    "month": "09/01/2026",
+    "column": "24-Hour Hours Available",
+    "old": 660.6666666666667,
+    "new": 660.7
+  }
+]

@@ -233,3 +233,38 @@ Session 6 rebuilds the canonical file (25,309 elevator-months, January
 scored elevators, 51 excluded X-suffix elevators, and 11 below the unchanged
 six-consecutive-month requirement. Six scored elevators have undefined
 September availability because reported service hours are zero.
+
+
+## November 2026 refresh
+
+Official export retrieved 2026-11-30T00:22:35Z (November 29 Pacific), portal
+rows updated 2026-11-13T16:09:43Z. 84,474 rows / 23 columns, January
+2015–October 2026. SHA-256:
+`78a549095c64f64072b5a9a0b5bca123885ee8717e49a7d908a2e707a483f695`.
+October is complete: all 419 September elevators and 278 escalators remain,
+plus EL520. No equipment-month duplicates or nonconsecutive reporting gaps.
+Full-month hours predominantly equal 744 (all day) and 124 (each peak).
+
+The new `Managed By` column explicitly identifies NYCT versus Third Party.
+It agrees with the locked X-suffix rule on all 84,474 rows; the canonical
+22-column schema and all model features/eligibility rules remain unchanged.
+No equipment was removed, renamed, reclassified or assigned to a different
+station. Current metadata describes improvement age as months; age remains
+excluded from the locked feature set.
+
+Two September source records have substantive revisions. EL343 changes total
+outages 2→3 and unscheduled outages 1→2, with corresponding PM and daily
+hours/availability adjustments. Its entrapment count was already 1, so its
+positive label remains unchanged. ES104 has a 0.033333-hour daily correction.
+Other historical numerical differences are below 1e-9. Replaying the original
+October forecast from its original inputs reproduces all scores within
+3.4e-16; replaying revised September features changes only EL343 (0.579296
+to 0.612635). Published-forecast evaluation remains separately recorded from
+retrospective evaluation using revised source inputs.
+
+Session 6 rebuilt 25,729 canonical elevator-month rows (January 2021–October
+2026). November scores cover 358 elevators; 51 X-suffix and 11 short-history
+elevators are excluded. EL519 newly reaches the six-month requirement; EL520
+is new and ineligible. Three scored elevators (EL306, EL307, EL414) have zero
+October service hours and undefined availability. Their saved imputation is
+unchanged. The training snapshot and frozen results remain unchanged.
